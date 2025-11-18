@@ -1,0 +1,126 @@
+services:
+  # Rede customizada com DNS
+  dns:
+    image: internetsystemsconsortium/bind9:9.18
+    container_name: vinheria-dns
+    hostname: dns-server
+    networks:
+      - vinheria_network
+    volumes:
+      - ./dns-config:/etc/bind:ro
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+
+  # PostgreSQL para Wine Catalog Service
+  wine-catalog-db:
+    image: postgres:15-alpine
+    container_name: wine-catalog-db
+    hostname: wine-catalog-db
+    environment:
+      POSTGRES_DB: wine_catalog
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    networks:
+      - vinheria_network
+    volumes:
+      - wine_catalog_data:/var/lib/postgresql/data
+      - ./init-sql/wine-catalog-init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+  # PostgreSQL para Inventory Service
+  inventory-db:
+    image: postgres:15-alpine
+    container_name: inventory-db
+    hostname: inventory-db
+    environment:
+      POSTGRES_DB: inventory
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    networks:
+      - vinheria_network
+    volumes:
+      - inventory_data:/var/lib/postgresql/data
+      - ./init-sql/inventory-init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5433:5432"
+
+  # PostgreSQL para API Gateway (logs, auth, etc)
+  gateway-db:
+    image: postgres:15-alpine
+    container_name: gateway-db
+    hostname: gateway-db
+    environment:
+      POSTGRES_DB: gateway
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+    networks:
+      - vinheria_network
+    volumes:
+      - gateway_data:/var/lib/postgresql/data
+      - ./init-sql/gateway-init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5434:5432"
+
+  # Wine Catalog Microservice
+  wine-catalog-service:
+    build: ./services/wine-catalog-service
+    container_name: wine-catalog-service
+    hostname: wine-catalog-service
+    depends_on:
+      - wine-catalog-db
+      - dns
+    networks:
+      - vinheria_network
+    environment:
+      DATABASE_URL: postgresql://admin:admin@wine-catalog-db:5432/wine_catalog
+      SERVICE_PORT: 8001
+    ports:
+      - "8001:8001"
+
+  # Inventory Microservice
+  inventory-service:
+    build: ./services/inventory-service
+    container_name: inventory-service
+    hostname: inventory-service
+    depends_on:
+      - inventory-db
+      - dns
+    networks:
+      - vinheria_network
+    environment:
+      DATABASE_URL: postgresql://admin:admin@inventory-db:5432/inventory
+      SERVICE_PORT: 8002
+      WINE_CATALOG_URL: http://wine-catalog-service:8001
+    ports:
+      - "8002:8002"
+
+  # API Gateway (Orquestrador)
+  api-gateway:
+    build: ./services/api-gateway
+    container_name: api-gateway
+    hostname: api-gateway
+    depends_on:
+      - gateway-db
+      - wine-catalog-service
+      - inventory-service
+      - dns
+    networks:
+      - vinheria_network
+    environment:
+      DATABASE_URL: postgresql://admin:admin@gateway-db:5432/gateway
+      SERVICE_PORT: 8000
+      WINE_CATALOG_URL: http://wine-catalog-service:8001
+      INVENTORY_URL: http://inventory-service:8002
+    ports:
+      - "8000:8000"
+
+networks:
+  vinheria_network:
+    driver: bridge
+
+volumes:
+  wine_catalog_data:
+  inventory_data:
+  gateway_data:

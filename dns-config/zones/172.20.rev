@@ -1,0 +1,19 @@
+$TTL    604800
+@       IN      SOA     dns-server.vinheria.local. admin.vinheria.local. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+
+; Name servers
+@       IN      NS      dns-server.vinheria.local.
+
+; PTR records for reverse lookups
+10      IN      PTR     dns-server.vinheria.local.
+11      IN      PTR     wine-catalog-db.vinheria.local.
+12      IN      PTR     inventory-db.vinheria.local.
+13      IN      PTR     gateway-db.vinheria.local.
+21      IN      PTR     wine-catalog-service.vinheria.local.
+22      IN      PTR     inventory-service.vinheria.local.
+30      IN      PTR     api-gateway.vinheria.local.

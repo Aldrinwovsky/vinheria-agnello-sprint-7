@@ -1,0 +1,116 @@
+# ==========================================
+# GITIGNORE - VINHERIA AGNELLO FIAP
+# ==========================================
+
+# === DADOS SENSÍVEIS ===
+.env
+.env.local
+.env.production
+.env.staging
+.env.development
+.env.test
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# === PYTHON ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# === VIRTUAL ENVIRONMENTS ===
+venv/
+env/
+ENV/
+.venv/
+.env/
+
+# === DOCKER & CONTAINERS ===
+# Manter docker-compose.yml (é necessário para o projeto)
+pgdata/
+postgres-data/
+mysql-data/
+
+# === LOGS E RELATÓRIOS ===
+*.log
+logs/
+test_report_*.json
+/var/jenkins_home/
+jenkins_home/
+jenkins-data/
+workspace/
+
+# === BACKUP E TEMPORÁRIOS ===
+*.backup
+*.bak
+*.tmp
+*.temp
+*.sql.bak
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# === IDEs ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.dockerignore
+
+# === SISTEMA OPERACIONAL ===
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# === ESPECÍFICO DO PROJETO ===
+# Evidências e screenshots para FIAP
+evidencias-privadas/
+screenshots-sensiveis/
+test_output/
+
+# === JENKINS ===
+.jenkins/
+build/
+
+# === CERTIFICADOS E SEGURANÇA ===
+ssl/
+certs/
+tls/
+
+# === NOTA IMPORTANTE ===
+# Este projeto é ACADÊMICO para FIAP
+# Senhas "admin" são apenas para demonstração
+# NÃO usar em ambiente de produção real

@@ -1,0 +1,1 @@
+não consegui utilizar dhcp com dns configuravel via arquivo, somente descobrimento automático da rede. 

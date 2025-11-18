@@ -1,0 +1,25 @@
+$TTL    604800
+@       IN      SOA     dns-server.vinheria.local. admin.vinheria.local. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+
+; Name servers
+@       IN      NS      dns-server.vinheria.local.
+
+; A records for services
+dns-server              IN      A       172.20.0.10
+wine-catalog-db         IN      A       172.20.0.11
+inventory-db            IN      A       172.20.0.12
+gateway-db              IN      A       172.20.0.13
+wine-catalog-service    IN      A       172.20.0.21
+inventory-service       IN      A       172.20.0.22
+api-gateway             IN      A       172.20.0.30
+
+; CNAME aliases
+www                     IN      CNAME   api-gateway
+gateway                 IN      CNAME   api-gateway
+catalog                 IN      CNAME   wine-catalog-service
+inventory               IN      CNAME   inventory-service
